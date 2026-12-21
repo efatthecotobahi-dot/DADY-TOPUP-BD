@@ -15,7 +15,7 @@ body{background:#eef1ff;color:#14142b;padding-bottom:90px}
 .prof{background:#eef2ff;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px}
 .hero{padding:16px 14px 4px}.hero h1{font-size:25px;line-height:1.35;font-weight:800}.hero h1 span{color:#ff0055}.hero p{font-size:13px;color:#666;margin-top:6px}
 .timerBox{background:#fff;border:2px dashed #ff0055;border-radius:14px;padding:10px 12px;margin:12px 0;text-align:center}
-.timerBox b{font-size:18px;color:#ff0055;font-family:'Poppins'}
+.timerBox b{font-size:18px;color:#ff0055}
 .timerBox span{font-size:12px;color:#666}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:13px}
 .card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 6px 20px rgba(0,0,0,.05);position:relative;border:1px solid #f0f0f0}
@@ -53,7 +53,6 @@ input{width:100%;padding:13px;margin:7px 0;border-radius:12px;border:1px solid #
 <div class="hero">
   <h1>ফ্রি ফায়ারের সেরা <span>SENSI PRO BD</span> গেমিং টুল অ্যাপ</h1>
   <p>ব্যালেন্স: <b id="bal2" style="color:#00a800">0৳</b> • <span onclick="openAdd()" style="color:#ff0055;font-weight:700">+ টাকা অ্যাড করো</span> • WhatsApp: 01705780185</p>
-  <!-- TIMER FRONT E -->
   <div class="timerBox">
     <span>🎡 পরের লাকি স্পিন</span><br>
     <b id="timerText">লোড হচ্ছে...</b><br>
@@ -70,7 +69,6 @@ input{width:100%;padding:13px;margin:7px 0;border-radius:12px;border:1px solid #
 
 <div class="banner"><div><small>স্পেশাল অফার • শেষ হতে বাকি: 23:58:44</small><br><b>⚡ Pro SENSI • অটো সেটআপ</b><br><small>৳150 &nbsp; ৳100 / ডিসকাউন্ট</small></div><button class="buy2" onclick="buyNow('Pro SENSI Panel',100)">কিনুন →</button></div>
 
-<!-- SPIN -->
 <div class="modal" id="spinModal" style="display:block">
   <div class="box spinWrap">
     <span class="close" onclick="closeSpin()">✕</span>
@@ -109,7 +107,6 @@ input{width:100%;padding:13px;margin:7px 0;border-radius:12px;border:1px solid #
 <div class="modal" id="orderModal"><div class="box"><span class="close" onclick="closeAll()">✕</span><h3>📦 আমার অর্ডার</h3><div id="orderList"></div></div></div>
 <div class="modal" id="historyModal"><div class="box"><span class="close" onclick="closeAll()">✕</span><h3>🕒 হিস্টোরি</h3><div id="historyList"></div></div></div>
 
-<!-- ACCOUNT + GMAIL VERIFY -->
 <div class="modal" id="accountModal">
   <div class="box"><span class="close" onclick="closeAll()">✕</span>
     <div id="loginBox">
@@ -134,10 +131,10 @@ input{width:100%;padding:13px;margin:7px 0;border-radius:12px;border:1px solid #
 <div class="bottom"><div class="active">🏠<br>হোম</div><div onclick="openOrders()">📦<br>অর্ডার</div><div class="plusBtn" onclick="openAdd()">+</div><div onclick="openHistory()">🕒<br>হিস্টোরি</div><div onclick="openAccount()">👤<br>অ্যাকাউন্ট</div></div>
 
 <script>
-// ==== EMAILJS SETTING - TOMAR ID EKHANE BOSAO ====
-const EMAILJS_PUBLIC_KEY = "TOMAR_PUBLIC_KEY";
-const EMAILJS_SERVICE_ID = "TOMAR_SERVICE_ID";
-const EMAILJS_TEMPLATE_ID = "TOMAR_TEMPLATE_ID";
+// ==== TOMAR EMAILJS ID - FINAL ====
+const EMAILJS_PUBLIC_KEY = "kSNK9vVgEJvmSe2rA";
+const EMAILJS_SERVICE_ID = "service_7wid0wf";
+const EMAILJS_TEMPLATE_ID = "template_uc3wvc";
 emailjs.init(EMAILJS_PUBLIC_KEY);
 
 let balance = parseInt(localStorage.getItem('sp_bal')||'0');
@@ -152,10 +149,7 @@ let prizes=[
   {name:'⭐ ৫% ডিসকাউন্ট', angle:270, disc:5}
 ];
 function todayStr(){ return new Date().toDateString(); }
-function hasSpunToday(){
-  let d = localStorage.getItem('sp_last_spin_date');
-  return d===todayStr();
-}
+function hasSpunToday(){ return localStorage.getItem('sp_last_spin_date')===todayStr(); }
 function getNextSpinTime(){
   let now=new Date(); let nxt=new Date(now); nxt.setHours(24,0,0,0);
   let diff=nxt-now; let h=Math.floor(diff/3600000), m=Math.floor((diff%3600000)/60000), s=Math.floor((diff%60000)/1000);
@@ -209,10 +203,7 @@ function renderUser(){
   updateSpinUI();
 }
 upd(); renderUser(); updateTimer();
-window.onload=function(){ 
-  // REFRESH DILEO JODI AJKE SPIN HOYE JAY, LOTTARI ASHBE KINTU SPIN HOBE NA - TIMER DEKHABE
-  document.getElementById('spinModal').style.display='block'; updateSpinUI(); updateTimer();
-}
+window.onload=function(){ document.getElementById('spinModal').style.display='block'; updateSpinUI(); updateTimer(); }
 function closeSpin(){ document.getElementById('spinModal').style.display='none'; }
 function openAccountFromSpin(){ document.getElementById('spinModal').style.display='none'; openAccount(); }
 function openAdd(){document.getElementById('addModal').style.display='block'}
@@ -231,31 +222,23 @@ function openHistory(){
   else{ el.innerHTML=historyArr.map(h=>'<div class="listItem"><div><b>'+h.title+'</b><span>'+h.date+'</span></div><div style="text-align:right"><b>'+h.amount+'</b><br><span class="badge '+(h.type==='add'?'orange':'green')+'">'+(h.type==='add'?'টাকা অ্যাড':'অর্ডার')+'</span></div></div>').join(''); }
   document.getElementById('historyModal').style.display='block';
 }
-// ==== GMAIL OTP ====
 async function sendOtp(){
   let email=document.getElementById('gmailInput').value.trim();
   if(!email || !email.includes('@gmail.com')){ alert('সঠিক Gmail দাও - যেমন name@gmail.com'); return; }
-  // EKI GMAIL AGE USE HOISE KINA CHECK
-  let used = JSON.parse(localStorage.getItem('sp_used_gmails')||'[]');
-  if(used.includes(email) && (!user || user.email!==email)){
-    // Jodi onno device e use hoy, ekhane sudhu ei browser e check hobe - pore Firebase lagbe full control er jonno
-  }
   generatedOtp = String(Math.floor(100000 + Math.random()*900000));
   document.getElementById('otpMsg').innerText='কোড পাঠানো হচ্ছে...';
   document.getElementById('verifyBox').style.display='block';
   try{
-    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {to_email: email, code: generatedOtp, to_name: email});
+    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {to_email: email, email: email, to_name: email, code: generatedOtp, otp: generatedOtp});
     document.getElementById('otpMsg').innerText='✅ কোড জিমেইলে পাঠানো হয়েছে! Gmail চেক করো (Spam ও দেখো)';
   }catch(e){
-    // EmailJS setup na hole demo te code dekhabe - pore ID bosale real code jabe
-    document.getElementById('otpMsg').innerText='Demo Code (EmailJS ID বসানো নাই): '+generatedOtp+' - এই কোডটা দাও';
+    document.getElementById('otpMsg').innerText='❌ কোড পাঠানো যায় নাই। আবার চেষ্টা করো। Error: '+e.text;
   }
 }
 function verifyOtp(){
   let email=document.getElementById('gmailInput').value.trim();
   let code=document.getElementById('otpInput').value.trim();
   if(code!==generatedOtp){ document.getElementById('otpMsg').innerText='❌ ভুল কোড! আবার চেক করো'; return; }
-  // GMAIL SAVE - EKI GMAIL EKBAR E
   let used = JSON.parse(localStorage.getItem('sp_used_gmails')||'[]');
   if(!used.includes(email)) used.push(email);
   localStorage.setItem('sp_used_gmails', JSON.stringify(used));
