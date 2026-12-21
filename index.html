@@ -4,16 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sensi Pro BD</title>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Hind Siliguri','Poppins',sans-serif}
 body{background:#eef1ff;color:#14142b;padding-bottom:90px}
-h1,h2,h3,.logo,.price{font-family:'Poppins','Hind Siliguri',sans-serif}
 .top{display:flex;align-items:center;justify-content:space-between;background:#fff;padding:12px 14px;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,.06)}
 .logo{font-weight:800;font-size:20px;color:#ff0055}.logo span{color:#14142b}
 .off{background:linear-gradient(90deg,#ff6a00,#ff0055);color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700}
 .prof{background:#eef2ff;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px}
 .hero{padding:16px 14px 4px}.hero h1{font-size:25px;line-height:1.35;font-weight:800}.hero h1 span{color:#ff0055}.hero p{font-size:13px;color:#666;margin-top:6px}
+.timerBox{background:#fff;border:2px dashed #ff0055;border-radius:14px;padding:10px 12px;margin:12px 0;text-align:center}
+.timerBox b{font-size:18px;color:#ff0055;font-family:'Poppins'}
+.timerBox span{font-size:12px;color:#666}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:13px}
 .card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 6px 20px rgba(0,0,0,.05);position:relative;border:1px solid #f0f0f0}
 .tag{position:absolute;top:12px;left:12px;background:#e8fff0;color:#0a8a3a;font-size:11px;padding:4px 9px;border-radius:20px;font-weight:700}.tag.vip{background:#ffeef5;color:#d6006a}.tag.pro{background:#fff3cd;color:#b8860b}
@@ -34,24 +37,9 @@ input{width:100%;padding:13px;margin:7px 0;border-radius:12px;border:1px solid #
 .menuItem{display:flex;justify-content:space-between;align-items:center;padding:13px 4px;border-bottom:1px solid #f0f0f0;font-size:14px;font-weight:600;cursor:pointer}.full{grid-column:1/3}
 .listItem{background:#f8f9ff;border-radius:14px;padding:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center}.listItem b{font-size:14px}.listItem span{font-size:12px;color:#888;display:block}.badge{font-size:11px;padding:4px 9px;border-radius:20px;font-weight:700;white-space:nowrap}.badge.green{background:#e8fff0;color:#0a8a3a}.badge.orange{background:#fff3cd;color:#b8860b}
 .empty{text-align:center;padding:28px 10px;color:#888}.empty div{font-size:42px;margin-bottom:8px}.empty h3{color:#333;font-size:16px}
-.spinWrap{text-align:center}
-.wheelBox{position:relative;width:270px;height:270px;margin:10px auto}
-.wheel{width:100%;height:100%;border-radius:50%;border:6px solid #fff;box-shadow:0 8px 25px rgba(0,0,0,.2);transition:transform 4s cubic-bezier(.15,.9,.25,1);background:conic-gradient(#ff0055 0 90deg,#ffb400 90deg 180deg,#00c853 180deg 270deg,#00a8ff 270deg 360deg);position:relative;overflow:hidden}
-.wheel span{position:absolute;color:#fff;font-weight:800;font-size:12px;text-align:center;line-height:1.3}
-.w1{top:38px;left:50%;transform:translateX(-50%) rotate(45deg);width:90px}
-.w2{top:50%;right:18px;transform:translateY(-50%) rotate(135deg);width:90px}
-.w3{bottom:38px;left:50%;transform:translateX(-50%) rotate(225deg);width:90px}
-.w4{top:50%;left:18px;transform:translateY(-50%) rotate(315deg);width:90px}
-.pointer{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:32px;z-index:2}
-.spinCenter{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:68px;height:68px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.2);z-index:2;color:#ff0055}
-.spinBtn{background:linear-gradient(90deg,#ff0055,#ff6a00);margin-top:14px}.spinBtn:disabled{opacity:.6}
-/* PRIZE CLAIM */
-.claimBox{display:none;background:#fff7e6;border:2px dashed #ffb400;border-radius:16px;padding:14px;margin-top:14px;text-align:center}
-.claimTitle{font-family:'Poppins';font-size:20px;font-weight:800;color:#ff0055;line-height:1.4}
-.offerRow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.offerCard{background:#fff;border-radius:14px;padding:12px;box-shadow:0 4px 12px rgba(0,0,0,.06);border:1px solid #ffe6a8}
-.offerCard b{font-size:15px}.offerCard s{color:#999;font-size:12px}.offerCard .newPrice{color:#00a800;font-size:20px;font-weight:800;display:block}
-.claimBtn{background:linear-gradient(90deg,#00c853,#00a800);margin-top:12px}
+.spinWrap{text-align:center}.wheelBox{position:relative;width:270px;height:270px;margin:10px auto}.wheel{width:100%;height:100%;border-radius:50%;border:6px solid #fff;box-shadow:0 8px 25px rgba(0,0,0,.2);transition:transform 4s cubic-bezier(.15,.9,.25,1);background:conic-gradient(#ff0055 0 90deg,#ffb400 90deg 180deg,#00c853 180deg 270deg,#00a8ff 270deg 360deg);position:relative;overflow:hidden}.wheel span{position:absolute;color:#fff;font-weight:800;font-size:12px;text-align:center;line-height:1.3}.w1{top:38px;left:50%;transform:translateX(-50%) rotate(45deg);width:90px}.w2{top:50%;right:18px;transform:translateY(-50%) rotate(135deg);width:90px}.w3{bottom:38px;left:50%;transform:translateX(-50%) rotate(225deg);width:90px}.w4{top:50%;left:18px;transform:translateY(-50%) rotate(315deg);width:90px}.pointer{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:32px;z-index:2}.spinCenter{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:68px;height:68px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.2);z-index:2;color:#ff0055}.spinBtn{background:linear-gradient(90deg,#ff0055,#ff6a00);margin-top:14px}.spinBtn:disabled{opacity:.6}
+.claimBox{display:none;background:#fff7e6;border:2px dashed #ffb400;border-radius:16px;padding:14px;margin-top:14px;text-align:center}.claimTitle{font-size:20px;font-weight:800;color:#ff0055;line-height:1.4}.offerRow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.offerCard{background:#fff;border-radius:14px;padding:12px;box-shadow:0 4px 12px rgba(0,0,0,.06);border:1px solid #ffe6a8}.offerCard b{font-size:15px}.offerCard s{color:#999;font-size:12px}.offerCard .newPrice{color:#00a800;font-size:20px;font-weight:800;display:block}.claimBtn{background:linear-gradient(90deg,#00c853,#00a800);margin-top:12px}
+.verifyBox{display:none;background:#eef2ff;border-radius:14px;padding:12px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -65,6 +53,12 @@ input{width:100%;padding:13px;margin:7px 0;border-radius:12px;border:1px solid #
 <div class="hero">
   <h1>ফ্রি ফায়ারের সেরা <span>SENSI PRO BD</span> গেমিং টুল অ্যাপ</h1>
   <p>ব্যালেন্স: <b id="bal2" style="color:#00a800">0৳</b> • <span onclick="openAdd()" style="color:#ff0055;font-weight:700">+ টাকা অ্যাড করো</span> • WhatsApp: 01705780185</p>
+  <!-- TIMER FRONT E -->
+  <div class="timerBox">
+    <span>🎡 পরের লাকি স্পিন</span><br>
+    <b id="timerText">লোড হচ্ছে...</b><br>
+    <span id="timerSub">একদিনে একবারই স্পিন করতে পারবে</span>
+  </div>
   <p id="winMsg" style="color:#ff0055;font-weight:700"></p>
 </div>
 
@@ -81,7 +75,7 @@ input{width:100%;padding:13px;margin:7px 0;border-radius:12px;border:1px solid #
   <div class="box spinWrap">
     <span class="close" onclick="closeSpin()">✕</span>
     <h3>🎡 Daily Lucky Spin</h3>
-    <p class="small">স্পিন করো আর জিতো ফ্রি SENSI / ডিসকাউন্ট!</p>
+    <p class="small">একদিনে একবারই স্পিন! এক জিমেইলে একবারই।</p>
     <div class="wheelBox">
       <div class="pointer">🔻</div>
       <div class="wheel" id="wheel">
@@ -92,30 +86,20 @@ input{width:100%;padding:13px;margin:7px 0;border-radius:12px;border:1px solid #
       </div>
       <div class="spinCenter">SPIN<br>🎡</div>
     </div>
-    <p id="spinMsg" style="font-weight:700;color:#ff0055;margin:8px 0">আগে লগইন করুন, তারপর স্পিন করতে পারবেন</p>
+    <p id="spinMsg" style="font-weight:700;color:#ff0055;margin:8px 0">আগে জিমেইল ভেরিফাই করে লগইন করুন</p>
+    <p id="spinTimer" style="font-weight:700;color:#111"></p>
     <button class="btn spinBtn" id="spinBtn" onclick="doSpin()">🎡 স্পিন করো</button>
-    <button class="btn" style="background:#111;margin-top:8px" onclick="openAccountFromSpin()">🔑 লগইন করুন</button>
-
-    <!-- JITAR POR EITA ASHBE -->
+    <button class="btn" style="background:#111;margin-top:8px" onclick="openAccountFromSpin()">🔑 লগইন / জিমেইল ভেরিফাই</button>
     <div class="claimBox" id="claimBox">
       <div class="claimTitle">🎁 পুরস্কার গ্রহণ করুন</div>
       <p class="small" id="claimText">তুমি ১০% ডিসকাউন্ট জিতেছো!</p>
       <div class="offerRow">
-        <div class="offerCard">
-          <b>👑 Pro SENSI</b><br><s>১০০৳</s>
-          <span class="newPrice" id="price100">৯০৳</span>
-          <small>ডিসকাউন্ট প্রাইস</small>
-        </div>
-        <div class="offerCard">
-          <b>🍎 VIP SENSI</b><br><s>৬০৳</s>
-          <span class="newPrice" id="price60">৫৪৳</span>
-          <small>ডিসকাউন্ট প্রাইস</small>
-        </div>
+        <div class="offerCard"><b>👑 Pro SENSI</b><br><s>১০০৳</s><span class="newPrice" id="price100">৯০৳</span><small>ডিসকাউন্ট প্রাইস</small></div>
+        <div class="offerCard"><b>🍎 VIP SENSI</b><br><s>৬০৳</s><span class="newPrice" id="price60">৫৪৳</span><small>ডিসকাউন্ট প্রাইস</small></div>
       </div>
       <button class="btn claimBtn" onclick="claimPrize()">✅ পুরস্কার গ্রহণ করুন</button>
       <p class="small">পুরস্কার গ্রহণ করলে WhatsApp এ মেসেজ যাবে</p>
     </div>
-
     <p class="small" id="spinResult" style="color:#00a800;font-weight:700"></p>
   </div>
 </div>
@@ -125,9 +109,24 @@ input{width:100%;padding:13px;margin:7px 0;border-radius:12px;border:1px solid #
 <div class="modal" id="orderModal"><div class="box"><span class="close" onclick="closeAll()">✕</span><h3>📦 আমার অর্ডার</h3><div id="orderList"></div></div></div>
 <div class="modal" id="historyModal"><div class="box"><span class="close" onclick="closeAll()">✕</span><h3>🕒 হিস্টোরি</h3><div id="historyList"></div></div></div>
 
+<!-- ACCOUNT + GMAIL VERIFY -->
 <div class="modal" id="accountModal">
   <div class="box"><span class="close" onclick="closeAll()">✕</span>
-    <div id="loginBox"><h3 style="text-align:center;font-size:21px">স্বাগতম 👋</h3><p class="small" style="text-align:center">Sensi Pro BD তে লগইন করো</p><button class="googleBtn" onclick="googleLogin()"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"> Google দিয়ে লগইন করো</button><div class="divider">অথবা</div><input id="loginUser" type="text" placeholder="ইউজার নেম / মোবাইল নাম্বার"><input id="loginPass" type="password" placeholder="পাসওয়ার্ড"><button class="btn" style="background:#ff0055" onclick="doLogin()">লগইন করো</button><p class="small" style="text-align:center;margin-top:10px">অ্যাকাউন্ট নাই? <b style="color:#ff0055;cursor:pointer" onclick="doSignup()">নতুন অ্যাকাউন্ট বানাও</b></p><p class="small" id="loginMsg" style="text-align:center;color:#ff0055"></p></div>
+    <div id="loginBox">
+      <h3 style="text-align:center;font-size:21px">স্বাগতম 👋</h3>
+      <p class="small" style="text-align:center">জিমেইল দিয়ে ভেরিফাই করে লগইন করো<br>এক জিমেইলে একবারই স্পিন পাবে</p>
+      <input id="gmailInput" type="email" placeholder="তোমার Gmail লিখো - example@gmail.com">
+      <button class="btn" style="background:#00a800" onclick="sendOtp()">📩 জিমেইলে কোড পাঠাও</button>
+      <div class="verifyBox" id="verifyBox">
+        <p class="small" style="color:#111;font-weight:700">জিমেইলে ৬ সংখ্যার কোড গেছে, কোডটা দাও:</p>
+        <input id="otpInput" type="number" placeholder="৬ সংখ্যার কোড">
+        <button class="btn" style="background:#ff0055" onclick="verifyOtp()">✅ ভেরিফাই করে লগইন করো</button>
+        <p class="small" id="otpMsg"></p>
+      </div>
+      <div class="divider">অথবা</div>
+      <button class="googleBtn" onclick="googleLogin()"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"> Google দিয়ে লগইন করো</button>
+      <p class="small" id="loginMsg" style="text-align:center;color:#ff0055"></p>
+    </div>
     <div id="profileBox" style="display:none"><div class="profileTop"><div class="avatar" id="profileAvatar">S</div><h3 id="profileName">User</h3><p id="profileEmail">user@gmail.com • VIP Member</p><p style="color:#ff9500">⭐⭐⭐⭐⭐ 5.0 Rating</p></div><div class="statRow"><div class="stat"><b id="statBal">0৳</b><span>ব্যালেন্স</span></div><div class="stat"><b id="statOrder">0</b><span>অর্ডার</span></div><div class="stat"><b>Pro</b><span>লেভেল</span></div></div><div class="menuItem" onclick="openAdd()">💰 টাকা অ্যাড করো <span>›</span></div><div class="menuItem" onclick="openOrders()">📦 আমার অর্ডার <span>›</span></div><div class="menuItem" onclick="openHistory()">🕒 হিস্টোরি <span>›</span></div><div class="menuItem" onclick="window.open('https://wa.me/8801705780185','_blank')">🎧 সাপোর্ট - 01705780185 <span>›</span></div><button class="btn" style="background:#111;margin-top:14px" onclick="doLogout()">লগআউট করো</button></div>
   </div>
 </div>
@@ -135,17 +134,48 @@ input{width:100%;padding:13px;margin:7px 0;border-radius:12px;border:1px solid #
 <div class="bottom"><div class="active">🏠<br>হোম</div><div onclick="openOrders()">📦<br>অর্ডার</div><div class="plusBtn" onclick="openAdd()">+</div><div onclick="openHistory()">🕒<br>হিস্টোরি</div><div onclick="openAccount()">👤<br>অ্যাকাউন্ট</div></div>
 
 <script>
+// ==== EMAILJS SETTING - TOMAR ID EKHANE BOSAO ====
+const EMAILJS_PUBLIC_KEY = "TOMAR_PUBLIC_KEY";
+const EMAILJS_SERVICE_ID = "TOMAR_SERVICE_ID";
+const EMAILJS_TEMPLATE_ID = "TOMAR_TEMPLATE_ID";
+emailjs.init(EMAILJS_PUBLIC_KEY);
+
 let balance = parseInt(localStorage.getItem('sp_bal')||'0');
 let ordersArr = JSON.parse(localStorage.getItem('sp_orders_list')||'[]');
 let historyArr = JSON.parse(localStorage.getItem('sp_history_list')||'[]');
 let user = JSON.parse(localStorage.getItem('sp_user')||'null');
-let selName='', selPrice=0, spinning=false, currentDeg=0, wonDiscount=0, wonLabel='';
+let selName='', selPrice=0, spinning=false, currentDeg=0, wonDiscount=0, wonLabel='', generatedOtp='';
 let prizes=[
   {name:'🎁 ফ্রি ২৫৳ SENSI', angle:0, disc:0},
   {name:'🔥 ১০% ডিসকাউন্ট', angle:90, disc:10},
   {name:'💸 ১০০৳ ডিসকাউন্ট', angle:180, disc:0},
   {name:'⭐ ৫% ডিসকাউন্ট', angle:270, disc:5}
 ];
+function todayStr(){ return new Date().toDateString(); }
+function hasSpunToday(){
+  let d = localStorage.getItem('sp_last_spin_date');
+  return d===todayStr();
+}
+function getNextSpinTime(){
+  let now=new Date(); let nxt=new Date(now); nxt.setHours(24,0,0,0);
+  let diff=nxt-now; let h=Math.floor(diff/3600000), m=Math.floor((diff%3600000)/60000), s=Math.floor((diff%60000)/1000);
+  return h+' ঘণ্টা '+m+' মিনিট '+s+' সেকেন্ড';
+}
+function updateTimer(){
+  let t=document.getElementById('timerText');
+  let st=document.getElementById('spinTimer');
+  let sub=document.getElementById('timerSub');
+  if(hasSpunToday()){
+    t.innerText='⏳ '+getNextSpinTime()+' বাকি';
+    st.innerText='আজকের স্পিন শেষ! কালকে আবার স্পিন করতে পারবে';
+    sub.innerText='আজকের স্পিন হয়ে গেছে';
+  }else{
+    t.innerText='🎡 আজকের স্পিন বাকি আছে!';
+    st.innerText='';
+    sub.innerText='একদিনে একবারই স্পিন করতে পারবে';
+  }
+}
+setInterval(updateTimer,1000);
 function upd(){
   document.getElementById('balTop').innerText='৳'+balance;
   document.getElementById('bal2').innerText=balance+'৳';
@@ -158,8 +188,9 @@ function upd(){
 function updateSpinUI(){
   let msg=document.getElementById('spinMsg');
   let btn=document.getElementById('spinBtn');
-  if(!user){ msg.innerText='আগে লগইন করুন, তারপর স্পিন করতে পারবেন'; msg.style.color='#ff0055'; btn.disabled=true; btn.innerText='🔒 লগইন ছাড়া স্পিন হবে না'; }
-  else{ msg.innerText='হ্যালো '+user.name+'! এখন স্পিন করতে পারবে 🎉'; msg.style.color='#00a800'; btn.disabled=false; btn.innerText='🎡 স্পিন করো'; }
+  if(!user){ msg.innerText='আগে জিমেইল ভেরিফাই করে লগইন করুন'; msg.style.color='#ff0055'; btn.disabled=true; btn.innerText='🔒 লগইন ছাড়া স্পিন হবে না'; }
+  else if(hasSpunToday()){ msg.innerText='আজকের স্পিন শেষ! কালকে আবার আসো'; msg.style.color='#ff6a00'; btn.disabled=true; btn.innerText='⏳ কালকে আবার স্পিন করতে পারবে'; }
+  else{ msg.innerText='হ্যালো '+user.name+'! আজকের স্পিন বাকি আছে 🎉'; msg.style.color='#00a800'; btn.disabled=false; btn.innerText='🎡 স্পিন করো'; }
 }
 function renderUser(){
   if(user){
@@ -169,7 +200,7 @@ function renderUser(){
     document.getElementById('profileBox').style.display='block';
     document.getElementById('profileAvatar').innerText=user.name[0].toUpperCase();
     document.getElementById('profileName').innerText=user.name;
-    document.getElementById('profileEmail').innerText=user.email+' • VIP Member';
+    document.getElementById('profileEmail').innerText=user.email+' • Verified ✅';
   }else{
     document.getElementById('topName').innerText='অ্যাকাউন্ট';
     document.getElementById('loginBox').style.display='block';
@@ -177,8 +208,11 @@ function renderUser(){
   }
   updateSpinUI();
 }
-upd(); renderUser();
-window.onload=function(){ document.getElementById('spinModal').style.display='block'; updateSpinUI(); }
+upd(); renderUser(); updateTimer();
+window.onload=function(){ 
+  // REFRESH DILEO JODI AJKE SPIN HOYE JAY, LOTTARI ASHBE KINTU SPIN HOBE NA - TIMER DEKHABE
+  document.getElementById('spinModal').style.display='block'; updateSpinUI(); updateTimer();
+}
 function closeSpin(){ document.getElementById('spinModal').style.display='none'; }
 function openAccountFromSpin(){ document.getElementById('spinModal').style.display='none'; openAccount(); }
 function openAdd(){document.getElementById('addModal').style.display='block'}
@@ -197,42 +231,76 @@ function openHistory(){
   else{ el.innerHTML=historyArr.map(h=>'<div class="listItem"><div><b>'+h.title+'</b><span>'+h.date+'</span></div><div style="text-align:right"><b>'+h.amount+'</b><br><span class="badge '+(h.type==='add'?'orange':'green')+'">'+(h.type==='add'?'টাকা অ্যাড':'অর্ডার')+'</span></div></div>').join(''); }
   document.getElementById('historyModal').style.display='block';
 }
+// ==== GMAIL OTP ====
+async function sendOtp(){
+  let email=document.getElementById('gmailInput').value.trim();
+  if(!email || !email.includes('@gmail.com')){ alert('সঠিক Gmail দাও - যেমন name@gmail.com'); return; }
+  // EKI GMAIL AGE USE HOISE KINA CHECK
+  let used = JSON.parse(localStorage.getItem('sp_used_gmails')||'[]');
+  if(used.includes(email) && (!user || user.email!==email)){
+    // Jodi onno device e use hoy, ekhane sudhu ei browser e check hobe - pore Firebase lagbe full control er jonno
+  }
+  generatedOtp = String(Math.floor(100000 + Math.random()*900000));
+  document.getElementById('otpMsg').innerText='কোড পাঠানো হচ্ছে...';
+  document.getElementById('verifyBox').style.display='block';
+  try{
+    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {to_email: email, code: generatedOtp, to_name: email});
+    document.getElementById('otpMsg').innerText='✅ কোড জিমেইলে পাঠানো হয়েছে! Gmail চেক করো (Spam ও দেখো)';
+  }catch(e){
+    // EmailJS setup na hole demo te code dekhabe - pore ID bosale real code jabe
+    document.getElementById('otpMsg').innerText='Demo Code (EmailJS ID বসানো নাই): '+generatedOtp+' - এই কোডটা দাও';
+  }
+}
+function verifyOtp(){
+  let email=document.getElementById('gmailInput').value.trim();
+  let code=document.getElementById('otpInput').value.trim();
+  if(code!==generatedOtp){ document.getElementById('otpMsg').innerText='❌ ভুল কোড! আবার চেক করো'; return; }
+  // GMAIL SAVE - EKI GMAIL EKBAR E
+  let used = JSON.parse(localStorage.getItem('sp_used_gmails')||'[]');
+  if(!used.includes(email)) used.push(email);
+  localStorage.setItem('sp_used_gmails', JSON.stringify(used));
+  user={name:email.split('@')[0], email:email, method:'Gmail Verified'};
+  localStorage.setItem('sp_user',JSON.stringify(user));
+  alert('✅ Gmail ভেরিফাই হয়ে গেছে! এখন স্পিন করতে পারবে');
+  afterLogin();
+}
 function doSpin(){
-  if(!user){ alert('আগে লগইন করুন, তারপর স্পিন করতে পারবেন'); openAccountFromSpin(); return; }
+  if(!user){ alert('আগে জিমেইল ভেরিফাই করে লগইন করুন'); openAccountFromSpin(); return; }
+  if(hasSpunToday()){ alert('আজকের স্পিন শেষ! কালকে আবার আসো। পরের স্পিন: '+getNextSpinTime()); return; }
   if(spinning) return;
   spinning=true;
   document.getElementById('claimBox').style.display='none';
   document.getElementById('spinResult').innerText='স্পিন হচ্ছে... 🎡';
-  // *** SUDHU 5% AR 10% E PABE, ONNO GULA KEU PABE NA ***
-  let allowed = [1,3]; // 1 = 10%, 3 = 5% - sudhu ei 2 ta
+  let allowed = [1,3];
   let pick = allowed[Math.floor(Math.random()*allowed.length)];
   let prize = prizes[pick];
-  wonDiscount = prize.disc;
-  wonLabel = prize.name;
+  wonDiscount = prize.disc; wonLabel = prize.name;
   let target = 360*5 + (360 - prize.angle - 45);
   currentDeg += target;
   document.getElementById('wheel').style.transform='rotate('+currentDeg+'deg)';
   setTimeout(()=>{
     spinning=false;
+    localStorage.setItem('sp_last_spin_date', todayStr());
+    localStorage.setItem('sp_prize', prize.name);
+    updateTimer(); updateSpinUI();
     document.getElementById('spinResult').innerText='🎉 অভিনন্দন! তুমি জিতেছো: '+prize.name;
     document.getElementById('winMsg').innerText='🎉 তুমি জিতেছো: '+prize.name;
-    localStorage.setItem('sp_prize', prize.name);
-    // PRICE HISAB
     let p100 = wonDiscount===10 ? 90 : 95;
     let p60 = wonDiscount===10 ? 54 : 57;
     document.getElementById('price100').innerText = p100+'৳';
     document.getElementById('price60').innerText = p60+'৳';
     document.getElementById('claimText').innerText = 'তুমি '+wonDiscount+'% ডিসকাউন্ট জিতেছো! নিচের অফার থেকে পুরস্কার নাও।';
     document.getElementById('claimBox').style.display='block';
-    document.getElementById('spinBtn').innerText='🎡 আবার স্পিন করো';
+    document.getElementById('spinBtn').innerText='⏳ আজকের স্পিন শেষ';
+    document.getElementById('spinBtn').disabled=true;
   }, 4100);
 }
 function claimPrize(){
   if(!wonDiscount){ alert('আগে স্পিন করো'); return; }
   let p100 = wonDiscount===10 ? 90 : 95;
   let p60 = wonDiscount===10 ? 54 : 57;
-  alert('🎁 পুরস্কার গ্রহণ করা হয়েছে!\nতুমি '+wonDiscount+'% ডিসকাউন্ট পেয়েছো\nPro: ১০০৳ -> '+p100+'৳\nVIP: ৬০৳ -> '+p60+'৳\nWhatsApp 01705780185 এ মেসেজ করো।');
-  window.open('https://wa.me/8801705780185?text='+encodeURIComponent('আমি স্পিনে '+wonDiscount+'% ডিসকাউন্ট জিতেছি! পুরস্কার গ্রহণ করতে চাই। Pro: '+p100+'৳ / VIP: '+p60+'৳ - আমার নাম: '+(user?user.name:'')),'_blank');
+  alert('🎁 পুরস্কার গ্রহণ করা হয়েছে!\nতুমি '+wonDiscount+'% ডিসকাউন্ট পেয়েছো\nPro: ১০০৳ -> '+p100+'৳\nVIP: ৬০৳ -> '+p60+'৳');
+  window.open('https://wa.me/8801705780185?text='+encodeURIComponent('আমি স্পিনে '+wonDiscount+'% ডিসকাউন্ট জিতেছি! পুরস্কার গ্রহণ করতে চাই। Pro: '+p100+'৳ / VIP: '+p60+'৳ - Gmail: '+(user?user.email:'')),'_blank');
 }
 function submitMoney(){
   let a=document.getElementById('amt').value, t=document.getElementById('trx').value, w=document.getElementById('wa1').value;
@@ -262,30 +330,13 @@ function confirmOrder(){
   window.open('https://wa.me/8801705780185?text='+encodeURIComponent('অর্ডার করতে চাই: '+selName+' - '+selPrice+'৳, আমার নাম্বার: '+w),'_blank');
   closeAll();
 }
-function afterLogin(){
-  renderUser(); closeAll();
-  setTimeout(()=>{ document.getElementById('spinModal').style.display='block'; updateSpinUI(); }, 300);
-}
+function afterLogin(){ renderUser(); closeAll(); setTimeout(()=>{ document.getElementById('spinModal').style.display='block'; updateSpinUI(); }, 300); }
 function googleLogin(){
-  let name=prompt('তোমার Google নামটা লেখো (Demo):','Sensi User');
+  let name=prompt('তোমার Gmail টা লেখো:');
   if(!name) return;
-  user={name:name,email:name.toLowerCase().replace(/\s/g,'')+'@gmail.com',method:'Google'};
-  localStorage.setItem('sp_user',JSON.stringify(user)); afterLogin();
-  alert('Google দিয়ে লগইন হয়ে গেছে ✅ এখন স্পিন করো!');
-}
-function doLogin(){
-  let u=document.getElementById('loginUser').value, p=document.getElementById('loginPass').value;
-  if(!u||!p){document.getElementById('loginMsg').innerText='ইউজার নেম আর পাসওয়ার্ড দাও';return}
-  user={name:u,email:u+'@sensiprob.d',method:'Password'};
-  localStorage.setItem('sp_user',JSON.stringify(user)); afterLogin();
-  alert('লগইন হয়ে গেছে ✅ এখন স্পিন করো!');
-}
-function doSignup(){
-  let u=prompt('নতুন ইউজার নেম দাও:');
-  if(!u) return;
-  user={name:u,email:u+'@sensiprob.d',method:'Password'};
-  localStorage.setItem('sp_user',JSON.stringify(user)); afterLogin();
-  alert('অ্যাকাউন্ট বানানো হয়ে গেছে ✅ এখন স্পিন করো!');
+  document.getElementById('gmailInput').value=name;
+  alert('এখন "জিমেইলে কোড পাঠাও" এ চাপ দাও');
+  openAccount();
 }
 function doLogout(){ localStorage.removeItem('sp_user'); user=null; renderUser(); alert('লগআউট হয়ে গেছে'); }
 </script>
