@@ -34,7 +34,6 @@ input{width:100%;padding:13px;margin:7px 0;border-radius:12px;border:1px solid #
 .menuItem{display:flex;justify-content:space-between;align-items:center;padding:13px 4px;border-bottom:1px solid #f0f0f0;font-size:14px;font-weight:600;cursor:pointer}.full{grid-column:1/3}
 .listItem{background:#f8f9ff;border-radius:14px;padding:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center}.listItem b{font-size:14px}.listItem span{font-size:12px;color:#888;display:block}.badge{font-size:11px;padding:4px 9px;border-radius:20px;font-weight:700;white-space:nowrap}.badge.green{background:#e8fff0;color:#0a8a3a}.badge.orange{background:#fff3cd;color:#b8860b}
 .empty{text-align:center;padding:28px 10px;color:#888}.empty div{font-size:42px;margin-bottom:8px}.empty h3{color:#333;font-size:16px}
-/* SPIN */
 .spinWrap{text-align:center}
 .wheelBox{position:relative;width:270px;height:270px;margin:10px auto}
 .wheel{width:100%;height:100%;border-radius:50%;border:6px solid #fff;box-shadow:0 8px 25px rgba(0,0,0,.2);transition:transform 4s cubic-bezier(.15,.9,.25,1);background:conic-gradient(#ff0055 0 90deg,#ffb400 90deg 180deg,#00c853 180deg 270deg,#00a8ff 270deg 360deg);position:relative;overflow:hidden}
@@ -43,10 +42,16 @@ input{width:100%;padding:13px;margin:7px 0;border-radius:12px;border:1px solid #
 .w2{top:50%;right:18px;transform:translateY(-50%) rotate(135deg);width:90px}
 .w3{bottom:38px;left:50%;transform:translateX(-50%) rotate(225deg);width:90px}
 .w4{top:50%;left:18px;transform:translateY(-50%) rotate(315deg);width:90px}
-.pointer{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:32px;z-index:2;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+.pointer{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:32px;z-index:2}
 .spinCenter{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:68px;height:68px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.2);z-index:2;color:#ff0055}
-.spinBtn{background:linear-gradient(90deg,#ff0055,#ff6a00);margin-top:14px}
-.spinBtn:disabled{opacity:.6}
+.spinBtn{background:linear-gradient(90deg,#ff0055,#ff6a00);margin-top:14px}.spinBtn:disabled{opacity:.6}
+/* PRIZE CLAIM */
+.claimBox{display:none;background:#fff7e6;border:2px dashed #ffb400;border-radius:16px;padding:14px;margin-top:14px;text-align:center}
+.claimTitle{font-family:'Poppins';font-size:20px;font-weight:800;color:#ff0055;line-height:1.4}
+.offerRow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.offerCard{background:#fff;border-radius:14px;padding:12px;box-shadow:0 4px 12px rgba(0,0,0,.06);border:1px solid #ffe6a8}
+.offerCard b{font-size:15px}.offerCard s{color:#999;font-size:12px}.offerCard .newPrice{color:#00a800;font-size:20px;font-weight:800;display:block}
+.claimBtn{background:linear-gradient(90deg,#00c853,#00a800);margin-top:12px}
 </style>
 </head>
 <body>
@@ -71,7 +76,7 @@ input{width:100%;padding:13px;margin:7px 0;border-radius:12px;border:1px solid #
 
 <div class="banner"><div><small>স্পেশাল অফার • শেষ হতে বাকি: 23:58:44</small><br><b>⚡ Pro SENSI • অটো সেটআপ</b><br><small>৳150 &nbsp; ৳100 / ডিসকাউন্ট</small></div><button class="buy2" onclick="buyNow('Pro SENSI Panel',100)">কিনুন →</button></div>
 
-<!-- SPIN MODAL - SITE OPEN EI ASHBE -->
+<!-- SPIN -->
 <div class="modal" id="spinModal" style="display:block">
   <div class="box spinWrap">
     <span class="close" onclick="closeSpin()">✕</span>
@@ -90,6 +95,27 @@ input{width:100%;padding:13px;margin:7px 0;border-radius:12px;border:1px solid #
     <p id="spinMsg" style="font-weight:700;color:#ff0055;margin:8px 0">আগে লগইন করুন, তারপর স্পিন করতে পারবেন</p>
     <button class="btn spinBtn" id="spinBtn" onclick="doSpin()">🎡 স্পিন করো</button>
     <button class="btn" style="background:#111;margin-top:8px" onclick="openAccountFromSpin()">🔑 লগইন করুন</button>
+
+    <!-- JITAR POR EITA ASHBE -->
+    <div class="claimBox" id="claimBox">
+      <div class="claimTitle">🎁 পুরস্কার গ্রহণ করুন</div>
+      <p class="small" id="claimText">তুমি ১০% ডিসকাউন্ট জিতেছো!</p>
+      <div class="offerRow">
+        <div class="offerCard">
+          <b>👑 Pro SENSI</b><br><s>১০০৳</s>
+          <span class="newPrice" id="price100">৯০৳</span>
+          <small>ডিসকাউন্ট প্রাইস</small>
+        </div>
+        <div class="offerCard">
+          <b>🍎 VIP SENSI</b><br><s>৬০৳</s>
+          <span class="newPrice" id="price60">৫৪৳</span>
+          <small>ডিসকাউন্ট প্রাইস</small>
+        </div>
+      </div>
+      <button class="btn claimBtn" onclick="claimPrize()">✅ পুরস্কার গ্রহণ করুন</button>
+      <p class="small">পুরস্কার গ্রহণ করলে WhatsApp এ মেসেজ যাবে</p>
+    </div>
+
     <p class="small" id="spinResult" style="color:#00a800;font-weight:700"></p>
   </div>
 </div>
@@ -113,12 +139,12 @@ let balance = parseInt(localStorage.getItem('sp_bal')||'0');
 let ordersArr = JSON.parse(localStorage.getItem('sp_orders_list')||'[]');
 let historyArr = JSON.parse(localStorage.getItem('sp_history_list')||'[]');
 let user = JSON.parse(localStorage.getItem('sp_user')||'null');
-let selName='', selPrice=0, spinning=false, currentDeg=0, hasSpun=false;
+let selName='', selPrice=0, spinning=false, currentDeg=0, wonDiscount=0, wonLabel='';
 let prizes=[
-  {name:'🎁 ফ্রি ২৫৳ SENSI', angle:0},
-  {name:'🔥 ১০% ডিসকাউন্ট', angle:90},
-  {name:'💸 ১০০৳ ডিসকাউন্ট', angle:180},
-  {name:'⭐ ৫% ডিসকাউন্ট', angle:270}
+  {name:'🎁 ফ্রি ২৫৳ SENSI', angle:0, disc:0},
+  {name:'🔥 ১০% ডিসকাউন্ট', angle:90, disc:10},
+  {name:'💸 ১০০৳ ডিসকাউন্ট', angle:180, disc:0},
+  {name:'⭐ ৫% ডিসকাউন্ট', angle:270, disc:5}
 ];
 function upd(){
   document.getElementById('balTop').innerText='৳'+balance;
@@ -132,15 +158,8 @@ function upd(){
 function updateSpinUI(){
   let msg=document.getElementById('spinMsg');
   let btn=document.getElementById('spinBtn');
-  if(!user){
-    msg.innerText='আগে লগইন করুন, তারপর স্পিন করতে পারবেন';
-    msg.style.color='#ff0055';
-    btn.disabled=true; btn.innerText='🔒 লগইন ছাড়া স্পিন হবে না';
-  }else{
-    msg.innerText='হ্যালো '+user.name+'! এখন স্পিন করতে পারবে 🎉';
-    msg.style.color='#00a800';
-    btn.disabled=false; btn.innerText='🎡 স্পিন করো';
-  }
+  if(!user){ msg.innerText='আগে লগইন করুন, তারপর স্পিন করতে পারবেন'; msg.style.color='#ff0055'; btn.disabled=true; btn.innerText='🔒 লগইন ছাড়া স্পিন হবে না'; }
+  else{ msg.innerText='হ্যালো '+user.name+'! এখন স্পিন করতে পারবে 🎉'; msg.style.color='#00a800'; btn.disabled=false; btn.innerText='🎡 স্পিন করো'; }
 }
 function renderUser(){
   if(user){
@@ -159,7 +178,6 @@ function renderUser(){
   updateSpinUI();
 }
 upd(); renderUser();
-// SITE OPEN EI SPIN ASHBE
 window.onload=function(){ document.getElementById('spinModal').style.display='block'; updateSpinUI(); }
 function closeSpin(){ document.getElementById('spinModal').style.display='none'; }
 function openAccountFromSpin(){ document.getElementById('spinModal').style.display='none'; openAccount(); }
@@ -183,20 +201,38 @@ function doSpin(){
   if(!user){ alert('আগে লগইন করুন, তারপর স্পিন করতে পারবেন'); openAccountFromSpin(); return; }
   if(spinning) return;
   spinning=true;
+  document.getElementById('claimBox').style.display='none';
   document.getElementById('spinResult').innerText='স্পিন হচ্ছে... 🎡';
-  let pick = Math.floor(Math.random()*4);
+  // *** SUDHU 5% AR 10% E PABE, ONNO GULA KEU PABE NA ***
+  let allowed = [1,3]; // 1 = 10%, 3 = 5% - sudhu ei 2 ta
+  let pick = allowed[Math.floor(Math.random()*allowed.length)];
   let prize = prizes[pick];
-  // pointer upore anar jonno rotate
+  wonDiscount = prize.disc;
+  wonLabel = prize.name;
   let target = 360*5 + (360 - prize.angle - 45);
   currentDeg += target;
   document.getElementById('wheel').style.transform='rotate('+currentDeg+'deg)';
   setTimeout(()=>{
-    spinning=false; hasSpun=true;
+    spinning=false;
     document.getElementById('spinResult').innerText='🎉 অভিনন্দন! তুমি জিতেছো: '+prize.name;
     document.getElementById('winMsg').innerText='🎉 তুমি জিতেছো: '+prize.name;
     localStorage.setItem('sp_prize', prize.name);
-    setTimeout(()=>{ closeSpin(); alert('🎉 অভিনন্দন! তুমি জিতেছো: '+prize.name+'\nWhatsApp 01705780185 এ মেসেজ করো পুরস্কার নিতে।'); }, 800);
+    // PRICE HISAB
+    let p100 = wonDiscount===10 ? 90 : 95;
+    let p60 = wonDiscount===10 ? 54 : 57;
+    document.getElementById('price100').innerText = p100+'৳';
+    document.getElementById('price60').innerText = p60+'৳';
+    document.getElementById('claimText').innerText = 'তুমি '+wonDiscount+'% ডিসকাউন্ট জিতেছো! নিচের অফার থেকে পুরস্কার নাও।';
+    document.getElementById('claimBox').style.display='block';
+    document.getElementById('spinBtn').innerText='🎡 আবার স্পিন করো';
   }, 4100);
+}
+function claimPrize(){
+  if(!wonDiscount){ alert('আগে স্পিন করো'); return; }
+  let p100 = wonDiscount===10 ? 90 : 95;
+  let p60 = wonDiscount===10 ? 54 : 57;
+  alert('🎁 পুরস্কার গ্রহণ করা হয়েছে!\nতুমি '+wonDiscount+'% ডিসকাউন্ট পেয়েছো\nPro: ১০০৳ -> '+p100+'৳\nVIP: ৬০৳ -> '+p60+'৳\nWhatsApp 01705780185 এ মেসেজ করো।');
+  window.open('https://wa.me/8801705780185?text='+encodeURIComponent('আমি স্পিনে '+wonDiscount+'% ডিসকাউন্ট জিতেছি! পুরস্কার গ্রহণ করতে চাই। Pro: '+p100+'৳ / VIP: '+p60+'৳ - আমার নাম: '+(user?user.name:'')),'_blank');
 }
 function submitMoney(){
   let a=document.getElementById('amt').value, t=document.getElementById('trx').value, w=document.getElementById('wa1').value;
@@ -227,9 +263,7 @@ function confirmOrder(){
   closeAll();
 }
 function afterLogin(){
-  renderUser();
-  closeAll();
-  // LOGIN ER POR SATHE SATHE ABAR LOTTERY ASHBE
+  renderUser(); closeAll();
   setTimeout(()=>{ document.getElementById('spinModal').style.display='block'; updateSpinUI(); }, 300);
 }
 function googleLogin(){
