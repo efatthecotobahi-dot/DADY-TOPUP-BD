@@ -131,10 +131,10 @@ input{width:100%;padding:13px;margin:7px 0;border-radius:12px;border:1px solid #
 <div class="bottom"><div class="active">🏠<br>হোম</div><div onclick="openOrders()">📦<br>অর্ডার</div><div class="plusBtn" onclick="openAdd()">+</div><div onclick="openHistory()">🕒<br>হিস্টোরি</div><div onclick="openAccount()">👤<br>অ্যাকাউন্ট</div></div>
 
 <script>
-// ==== TOMAR EMAILJS ID - FINAL ====
+// ==== TOMAR EMAILJS ID - FINAL SOTHIK ====
 const EMAILJS_PUBLIC_KEY = "kSNK9vVgEJvmSe2rA";
 const EMAILJS_SERVICE_ID = "service_7wid0wf";
-const EMAILJS_TEMPLATE_ID = "template_uc3wvc";
+const EMAILJS_TEMPLATE_ID = "template_uc3wvvc";
 emailjs.init(EMAILJS_PUBLIC_KEY);
 
 let balance = parseInt(localStorage.getItem('sp_bal')||'0');
@@ -232,7 +232,7 @@ async function sendOtp(){
     await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {to_email: email, email: email, to_name: email, code: generatedOtp, otp: generatedOtp});
     document.getElementById('otpMsg').innerText='✅ কোড জিমেইলে পাঠানো হয়েছে! Gmail চেক করো (Spam ও দেখো)';
   }catch(e){
-    document.getElementById('otpMsg').innerText='❌ কোড পাঠানো যায় নাই। আবার চেষ্টা করো। Error: '+e.text;
+    document.getElementById('otpMsg').innerText='❌ কোড পাঠানো যায় নাই। আবার চেষ্টা করো। Error: '+(e.text||e);
   }
 }
 function verifyOtp(){
