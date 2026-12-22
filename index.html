@@ -298,4 +298,31 @@ function afterLogin(){ renderUser(); closeAll(); setTimeout(()=>{ document.getEl
 function doLogout(){ localStorage.removeItem('sp_user'); user=null; renderUser(); alert('লগআউট হয়ে গেছে'); }
 </script>
 </body>
-</html>
+</html> <div style="background:#111; padding:20px; border-radius:15px; text-align:center; color:white;">
+  <h3 style="color:#FFD700;">🔍 FF UID & Order Checker</h3>
+  <input id="uidInput" type="number" placeholder="তোমার FF UID দাও" style="padding:12px; width:90%; border-radius:10px; border:none; text-align:center; font-size:16px;">
+  <br><br>
+  <button onclick="checkUID()" style="background:#FFD700; padding:12px 25px; border:none; border-radius:10px; font-weight:bold; font-size:16px;">CHECK করো</button>
+  <div id="result" style="margin-top:15px; text-align:left; font-size:14px;"></div>
+</div>
+
+<script>
+function checkUID(){
+  let uid = document.getElementById('uidInput').value;
+  let res = document.getElementById('result');
+  if(uid.length < 9 || uid.length > 13){
+    res.innerHTML = "❌ ভাইয়া, UID টা ঠিক নাই! 9 থেকে 12 সংখ্যার UID দাও।";
+    return;
+  }
+  // ১ নম্বর: UID চেক
+  let region = uid.startsWith('2') ? 'Bangladesh (BD)' : 'Singapore / Other';
+  // ২ নম্বর: অর্ডার চেক (ডেমো)
+  res.innerHTML = `
+  ✅ <b>UID ঠিক আছে!</b><br>
+  🌍 Region: ${region}<br>
+  🆔 UID: ${uid}<br>
+  📦 Order Status: <b style="color:#FFD700;">Pending - চেক করতে WhatsApp করো</b><br><br>
+  <a href="https://wa.me/8801XXXXXXXXX?text=Amar UID ${uid} order ta check koren" style="color:#25D366; font-weight:bold;">WhatsApp এ অর্ডার চেক করো →</a>
+  `;
+}
+  </script>
