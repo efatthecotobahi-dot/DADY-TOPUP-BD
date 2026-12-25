@@ -3,56 +3,130 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PANEL - SANSI PRO BD</title>
+<title>PANEL PRO BD - Premium Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@700;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080808;color:white;font-family:sans-serif;text-align:center}
-.header{background:linear-gradient(45deg,#ff0000,#ff9900,#ff0000);background-size:200% 200%;animation:move 3s infinite;padding:30px 10px;border-radius:0 0 25px 25px;box-shadow:0 0 25px #ff0000}
-@keyframes move{0%{background-position:0%}100%{background-position:100%}}
-.header h1{margin:0;font-size:34px;color:#FFD700}
-.box{background:#1a1a1a;margin:15px;padding:20px;border-radius:18px;border:1px solid #333}
-.price{font-size:30px;color:#00ff00;font-weight:bold}
-.btn{display:inline-block;background:#25D366;color:white;text-decoration:none;padding:13px 35px;border-radius:25px;font-size:17px;font-weight:bold;margin-top:10px}
-.vip{border:2px solid gold;box-shadow:0 0 20px gold}
-.vip .btn{background:gold;color:black}
-.mod{background:#111;padding:18px;border-radius:15px;border:1px solid gold;margin:15px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Hind Siliguri',sans-serif}
+body{background:#050505;color:#fff}
+.top{background:linear-gradient(90deg,#ff004c,#ff9900);text-align:center;padding:8px;font-weight:700;font-size:14px}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 15px;background:#0d0d0d;border-bottom:1px solid #222;position:sticky;top:0;z-index:10}
+.logo{font-family:'Outfit';font-weight:900;font-size:20px}
+.logo span{color:#FFD700}
+.nav button{background:#FFD700;border:none;padding:8px 16px;border-radius:20px;font-weight:700;font-family:'Hind Siliguri'}
+.hero{padding:35px 20px;text-align:center;background:radial-gradient(circle at top,#2a0000,#050505 70%)}
+.hero h1{font-family:'Outfit';font-size:52px;line-height:1;font-weight:900;background:linear-gradient(90deg,#FFD700,#ff5e00);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#ccc;margin-top:10px}
+.card{margin:15px;background:#141414;border:1px solid #262626;border-radius:20px;padding:20px}
+.card h3{font-size:21px}
+.price{font-size:36px;font-weight:900;margin:8px 0}
+.price small{font-size:15px;color:#00ff88}
+.btn{display:block;text-align:center;background:#25D366;color:#fff;text-decoration:none;padding:13px;border-radius:13px;font-weight:700;margin-top:10px}
+.pro{border:2px solid #FFD700;box-shadow:0 0 25px rgba(255,215,0,.2)}
+.pro .btn{background:linear-gradient(90deg,#FFD700,#ff8a00);color:#000}
+.team{margin:15px;display:flex;gap:12px}
+.team div{flex:1;background:#111;border:1px solid #333;border-radius:18px;padding:15px;text-align:center}
+.team .owner{border:1px solid #FFD700}
+.team img{width:70px;height:70px;border-radius:50%;border:2px solid #FFD700}
+.team b{font-size:19px;display:block}
+.team span{color:#FFD700;font-size:12px;font-weight:700}
+.popup{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:99;padding:20px}
+.popup-box{background:#141414;width:100%;max-width:360px;padding:22px;border-radius:20px;border:1px solid #333;text-align:center}
+.popup-box input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #333;background:#0a0a0a;color:#fff;outline:none}
+.popup-box button{width:100%;padding:12px;background:#FFD700;border:none;border-radius:10px;font-weight:700;margin-top:8px}
+.close{float:right;cursor:pointer;color:#888}
+.footer{text-align:center;color:#555;padding:25px;font-size:13px}
 </style>
 </head>
 <body>
 
-<div class="header">
-<h1>💎 SANSI PRO BD</h1>
-<p>🔥 SANSI PRO BD 🔥</p>
-<p>100% Trusted | Fast Delivery</p>
+<div class="top">🔥 PANEL PRO BD - 100% TRUSTED 🔥</div>
+
+<div class="nav">
+<div class="logo">PANEL <span>PRO BD</span></div>
+<div id="navBtn"><button onclick="openLogin()">Login / Account</button></div>
 </div>
 
-<h2 style="color:#FFD700;">🔥 PANEL PRICE LIST 🔥</h2>
-
-<div class="box">
-<h3>🎯 NORMAL PANEL</h3>
-<p class="price">৫০৳</p>
-<a class="btn" href="https://wa.me/8801705780185?text=ভাই আমি NORMAL PANEL 50৳ কিনতে চাই">Buy Now - 50৳</a>
+<div class="hero">
+<p style="color:#FFD700;letter-spacing:3px;font-weight:700">★ PREMIUM PANEL SHOP ★</p>
+<h1>PANEL<br>PRO BD</h1>
+<p>বাংলাদেশের সবচেয়ে প্রিমিয়াম প্যানেল<br>প্রো প্লেয়ারদের মতো খেলো - পুরা আগুন</p>
 </div>
 
-<div class="box">
-<h3>💎 VIP PANEL</h3>
-<p class="price">১০০৳</p>
-<a class="btn" href="https://wa.me/8801705780185?text=ভাই আমি VIP PANEL 100৳ কিনতে চাই">Buy Now - 100৳</a>
+<div style="text-align:center;font-size:24px;font-weight:700;margin:20px 0 5px">আমাদের <span style="color:#FFD700">প্রিমিয়াম প্যানেল</span></div>
+
+<div class="card">
+<h3>🎯 NORMAL PANEL</h3><p>নতুনদের জন্য বেসিক প্যানেল</p>
+<div class="price">৫০৳ <small>• Basic</small></div>
+<p>✅ Smooth Aim &nbsp; ✅ Easy Control</p>
+<a class="btn" href="javascript:buy('NORMAL PANEL 50৳')">Buy Now - 50৳</a>
 </div>
 
-<div class="box vip">
-<h3>⭐ PRO HETSHOT PANEL - BEST</h3>
-<p class="price">২০০৳</p>
-<a class="btn" href="https://wa.me/8801705780185?text=ভাই আমি PRO HETSHOT PANEL 200৳ কিনতে চাই">Buy Now - 200৳</a>
+<div class="card">
+<h3>💎 VIP PANEL</h3><p>মিডিয়াম প্লেয়ারদের জন্য</p>
+<div class="price">১০০৳ <small>• Popular</small></div>
+<p>✅ VIP Aim &nbsp; ✅ Headshot Boost</p>
+<a class="btn" href="javascript:buy('VIP PANEL 100৳')">Buy Now - 100৳</a>
 </div>
 
-<div class="mod">
-<p style="color:gold;margin:0;">👑 MODERATOR</p>
-<p style="font-size:26px;font-weight:bold;margin:5px;">FAHAT AKON</p>
-<p style="color:#aaa;margin:0;">SANSI PRO BD</p>
+<div class="card pro">
+<h3>👑 PRO PANEL - BEST SELLER 🔥</h3><p>ফুল প্রো কাস্টম প্যানেল</p>
+<div class="price">২০০৳ <small>• 43% OFF</small></div>
+<p>✅ Full Pro Panel &nbsp; ✅ One Tap Headshot<br>✅ Lifetime Support</p>
+<a class="btn" href="javascript:buy('PRO PANEL 200৳')">🔥 PRO কিনুন - 200৳</a>
 </div>
 
-<p style="color:#888;padding:20px;">© 2026 SANSI PRO BD</p>
+<div style="text-align:center;font-size:22px;font-weight:700;margin:20px 0">আমাদের <span style="color:#FFD700">টিম</span></div>
+<div class="team">
+<div class="owner">
+<img src="https://via.placeholder.com/70">
+<span>👑 OWNER</span><b>EFAT AKON</b><small style="color:#aaa">PANEL PRO BD<br>🟢 Online</small>
+</div>
+<div>
+<img src="https://via.placeholder.com/70">
+<span>🛡️ MODERATOR</span><b>FAHAT AKON</b><small style="color:#aaa">PANEL PRO BD<br>🟢 Online</small>
+</div>
+</div>
+
+<div class="popup" id="loginPopup">
+<div class="popup-box">
+<span class="close" onclick="closeLogin()">✕</span>
+<h2 style="color:#FFD700">Login / Account</h2>
+<p style="color:#aaa;font-size:14px">অ্যাকাউন্ট বানাও, তারপর অর্ডার করো</p>
+<input id="name" placeholder="তোমার নাম লিখো">
+<input id="phone" placeholder="WhatsApp নাম্বার লিখো">
+<button onclick="doLogin()">Account খুলুন / Login</button>
+<p style="font-size:12px;color:#777;margin-top:10px">লগইন করলেই তুমি অর্ডার করতে পারবা</p>
+</div>
+</div>
+
+<div class="footer">© 2026 PANEL PRO BD<br>Owner: EFAT AKON | Moderator: FAHAT AKON</div>
+
+<script>
+let user = localStorage.getItem('ppbd_user');
+function updateNav(){
+ if(user){
+  document.getElementById('navBtn').innerHTML = '<span style="font-weight:700">👤 '+user+' | <a href="javascript:logout()" style="color:#FFD700">Logout</a></span>';
+ }
+}
+updateNav();
+function openLogin(){ document.getElementById('loginPopup').style.display='flex'; }
+function closeLogin(){ document.getElementById('loginPopup').style.display='none'; }
+function doLogin(){
+ let n=document.getElementById('name').value;
+ let p=document.getElementById('phone').value;
+ if(!n || !p){ alert('ভাই, নাম আর নাম্বার ২টাই দাও'); return; }
+ localStorage.setItem('ppbd_user', n);
+ localStorage.setItem('ppbd_phone', p);
+ user=n; closeLogin(); updateNav();
+ alert('স্বাগতম '+n+'! তোমার অ্যাকাউন্ট হয়ে গেছে ❤️');
+}
+function logout(){ localStorage.removeItem('ppbd_user'); location.reload(); }
+function buy(pkg){
+ if(!user){ alert('আগে Login করো ভাই'); openLogin(); return; }
+ let num="8801XXXXXXXXX";
+ window.open('https://wa.me/'+num+'?text='+encodeURIComponent('আমি '+user+' , '+pkg+' কিনতে চাই। আমার নাম্বার: '+localStorage.getItem('ppbd_phone')), '_blank');
+}
+</script>
 
 </body>
 </html>
