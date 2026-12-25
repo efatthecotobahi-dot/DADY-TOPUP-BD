@@ -52,15 +52,18 @@ body{background:#050505;color:#fff;padding-bottom:80px;overflow-x:hidden}
 .pay-head h2{color:#5a5a7a;font-size:24px}
 .pay-method{background:#0b4ed8;color:#fff;text-align:center;padding:12px;font-weight:700;margin:15px}
 .pay-box{padding:0 15px 15px}
-/* দুইটা সিলেক্ট অপশন */
 .pay-options{display:flex;gap:10px;margin-top:5px}
-.pay-opt{flex:1;border:2px solid #ddd;border-radius:12px;padding:12px 5px;text-align:center;cursor:pointer;background:#fff;position:relative}
-.pay-opt img{height:38px;object-fit:contain}
-.pay-opt b{display:block;font-size:16px;margin-top:4px}
-.pay-opt.selected-bkash{border-color:#e2136e;background:#fff0f6;box-shadow:0 0 10px rgba(226,19,110,.3)}
-.pay-opt.selected-nagad{border-color:#f6921e;background:#fff6ec;box-shadow:0 0 10px rgba(246,146,30,.3)}
+.pay-opt{flex:1;border:2px solid #ddd;border-radius:12px;padding:14px 5px;text-align:center;cursor:pointer;background:#fff;position:relative}
+.pay-opt.selected-bkash{border-color:#e2136e;background:#fff0f6;box-shadow:0 0 12px rgba(226,19,110,.35)}
+.pay-opt.selected-nagad{border-color:#f6921e;background:#fff6ec;box-shadow:0 0 12px rgba(246,146,30,.35)}
 .pay-opt .tick{position:absolute;top:4px;right:6px;background:#00aa00;color:#fff;width:20px;height:20px;border-radius:50%;font-size:12px;line-height:20px;display:none}
 .pay-opt.selected-bkash .tick,.pay-opt.selected-nagad .tick{display:block}
+/* লোগো - লিংক ছাড়া, ১০০% দেখা যাবে */
+.logo-bkash{background:#e2136e;color:#fff;font-weight:900;font-size:22px;padding:8px 14px;border-radius:8px;display:inline-block;letter-spacing:.5px}
+.logo-bkash span{color:#ffe600}
+.logo-nagad{background:#f6921e;color:#fff;font-weight:900;font-size:22px;padding:8px 14px;border-radius:8px;display:inline-block}
+.logo-nagad span{color:#fff}
+.pay-opt b{display:block;font-size:14px;margin-top:6px;color:#333}
 .pay-amount{background:#f1f1f1;padding:12px;border-radius:10px;font-size:22px;font-weight:700;color:#333;margin-top:12px}
 .instruction-box{border-radius:14px;padding:16px;margin-top:12px;color:#fff}
 .instruction-box.bkash-bg{background:#e2136e}
@@ -95,7 +98,6 @@ body{background:#050505;color:#fff;padding-bottom:80px;overflow-x:hidden}
 
 <div class="popup" id="loginPopup"><div class="popup-box"><div class="login-box"><span style="float:right;cursor:pointer" onclick="closeLogin()">✕</span><h2 style="color:#FFD700">Login / Account</h2><input id="name" placeholder="তোমার নাম লিখো"><input id="phone" placeholder="WhatsApp নাম্বার লিখো"><button onclick="doLogin()">Account খুলুন / Login</button></div></div></div>
 
-<!-- PAYMENT POPUP - bKash + Nagad -->
 <div class="popup" id="payPopup"><div class="popup-box">
 <div class="pay-head"><span style="float:right;cursor:pointer;font-size:20px" onclick="closePay()">✕</span><h2>Payment</h2></div>
 <div class="pay-method">পেমেন্ট মেথড সিলেক্ট করুন</div>
@@ -104,19 +106,18 @@ body{background:#050505;color:#fff;padding-bottom:80px;overflow-x:hidden}
 <div class="pay-options">
 <div class="pay-opt selected-bkash" id="optBkash" onclick="selectPay('bkash')">
 <span class="tick">✓</span>
-<img src="https://logos-world.net/wp-content/uploads/2023/03/bKash-Logo.png">
-<b style="color:#e2136e">bKash</b>
+<div class="logo-bkash">b<span>Kash</span></div>
+<b>bKash দিয়ে পেমেন্ট</b>
 </div>
 <div class="pay-opt" id="optNagad" onclick="selectPay('nagad')">
 <span class="tick">✓</span>
-<img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Nagad-Logo.png">
-<b style="color:#f6921e">নগদ</b>
+<div class="logo-nagad">নগদ</div>
+<b>নগদ দিয়ে পেমেন্ট</b>
 </div>
 </div>
 
 <div class="pay-amount">৳ <span id="payAmount">50</span> &nbsp; <span style="font-size:14px;color:#888" id="payItem">NORMAL PANEL</span></div>
 
-<!-- bKash Instruction -->
 <div class="instruction-box bkash-bg" id="bkashBox">
 <h3>ট্রানজেকশন আইডি দিন - bKash</h3>
 <input id="trxIdBkash" placeholder="bKash ট্রানজেকশন আইডি দিন">
@@ -125,10 +126,8 @@ body{background:#050505;color:#fff;padding-bottom:80px;overflow-x:hidden}
 <li>• এই নম্বরে টাকা পাঠান: <b>01705780185</b> <button class="copy-btn" onclick="copyNum()">📋 কপি</button></li>
 <li>• টাকার পরিমাণ: <b>৳ <span class="payAmount2">50</span></b></li>
 <li>• আপনার bKash PIN দিয়ে কনফার্ম করুন।</li>
-<li>• ট্রানজেকশন আইডি কপি করে উপরে বসান।</li>
 </div>
 
-<!-- Nagad Instruction -->
 <div class="instruction-box nagad-bg" id="nagadBox" style="display:none">
 <h3>ট্রানজেকশন আইডি দিন - নগদ</h3>
 <input id="trxIdNagad" placeholder="নগদ ট্রানজেকশন আইডি দিন">
@@ -137,7 +136,6 @@ body{background:#050505;color:#fff;padding-bottom:80px;overflow-x:hidden}
 <li>• এই নম্বরে টাকা পাঠান: <b>01705780185</b> <button class="copy-btn" onclick="copyNum()">📋 কপি</button></li>
 <li>• টাকার পরিমাণ: <b>৳ <span class="payAmount2">50</span></b></li>
 <li>• আপনার নগদ PIN দিয়ে কনফার্ম করুন।</li>
-<li>• ট্রানজেকশন আইডি কপি করে উপরে বসান।</li>
 </div>
 
 <button class="verify-btn bkash-bg" id="verifyBtn" onclick="verifyPay()">ভেরিফাই করুন ✅</button>
