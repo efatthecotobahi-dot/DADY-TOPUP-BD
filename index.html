@@ -52,15 +52,25 @@ body{background:#050505;color:#fff;padding-bottom:80px;overflow-x:hidden}
 .pay-head h2{color:#5a5a7a;font-size:24px}
 .pay-method{background:#0b4ed8;color:#fff;text-align:center;padding:12px;font-weight:700;margin:15px}
 .pay-box{padding:0 15px 15px}
-.bkash-only{display:flex;align-items:center;justify-content:center;gap:10px;border:2px solid #e2136e;border-radius:12px;padding:14px;background:#fff0f6}
-.bkash-only img{height:32px}
-.bkash-only b{color:#e2136e;font-size:22px}
+/* দুইটা সিলেক্ট অপশন */
+.pay-options{display:flex;gap:10px;margin-top:5px}
+.pay-opt{flex:1;border:2px solid #ddd;border-radius:12px;padding:12px 5px;text-align:center;cursor:pointer;background:#fff;position:relative}
+.pay-opt img{height:38px;object-fit:contain}
+.pay-opt b{display:block;font-size:16px;margin-top:4px}
+.pay-opt.selected-bkash{border-color:#e2136e;background:#fff0f6;box-shadow:0 0 10px rgba(226,19,110,.3)}
+.pay-opt.selected-nagad{border-color:#f6921e;background:#fff6ec;box-shadow:0 0 10px rgba(246,146,30,.3)}
+.pay-opt .tick{position:absolute;top:4px;right:6px;background:#00aa00;color:#fff;width:20px;height:20px;border-radius:50%;font-size:12px;line-height:20px;display:none}
+.pay-opt.selected-bkash .tick,.pay-opt.selected-nagad .tick{display:block}
 .pay-amount{background:#f1f1f1;padding:12px;border-radius:10px;font-size:22px;font-weight:700;color:#333;margin-top:12px}
-.bkash-instruction{background:#e2136e;color:#fff;border-radius:14px;padding:16px;margin-top:12px}
-.bkash-instruction h3{text-align:center;margin-bottom:12px}
-.bkash-instruction li{list-style:none;padding:5px 0;font-size:14px;line-height:1.5}
+.instruction-box{border-radius:14px;padding:16px;margin-top:12px;color:#fff}
+.instruction-box.bkash-bg{background:#e2136e}
+.instruction-box.nagad-bg{background:#f6921e}
+.instruction-box h3{text-align:center;margin-bottom:12px}
+.instruction-box li{list-style:none;padding:5px 0;font-size:14px;line-height:1.5}
 .copy-btn{background:#fff;color:#000;border:none;padding:4px 10px;border-radius:6px;font-weight:700;margin-left:5px;cursor:pointer}
-.verify-btn{width:100%;background:#e2136e;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:700;font-size:17px;margin-top:12px;cursor:pointer}
+.verify-btn{width:100%;border:none;padding:14px;border-radius:12px;font-weight:700;font-size:17px;margin-top:12px;cursor:pointer;color:#fff}
+.verify-btn.bkash-bg{background:#e2136e}
+.verify-btn.nagad-bg{background:#f6921e}
 </style>
 </head>
 <body>
@@ -85,46 +95,89 @@ body{background:#050505;color:#fff;padding-bottom:80px;overflow-x:hidden}
 
 <div class="popup" id="loginPopup"><div class="popup-box"><div class="login-box"><span style="float:right;cursor:pointer" onclick="closeLogin()">✕</span><h2 style="color:#FFD700">Login / Account</h2><input id="name" placeholder="তোমার নাম লিখো"><input id="phone" placeholder="WhatsApp নাম্বার লিখো"><button onclick="doLogin()">Account খুলুন / Login</button></div></div></div>
 
+<!-- PAYMENT POPUP - bKash + Nagad -->
 <div class="popup" id="payPopup"><div class="popup-box">
 <div class="pay-head"><span style="float:right;cursor:pointer;font-size:20px" onclick="closePay()">✕</span><h2>Payment</h2></div>
-<div class="pay-method">পেমেন্ট মেথড</div>
+<div class="pay-method">পেমেন্ট মেথড সিলেক্ট করুন</div>
 <div class="pay-box">
-<div class="bkash-only"><img src="https://logos-world.net/wp-content/uploads/2023/03/bKash-Logo.png"><b>bKash</b><span style="color:#00aa00">✓ Selected</span></div>
+
+<div class="pay-options">
+<div class="pay-opt selected-bkash" id="optBkash" onclick="selectPay('bkash')">
+<span class="tick">✓</span>
+<img src="https://logos-world.net/wp-content/uploads/2023/03/bKash-Logo.png">
+<b style="color:#e2136e">bKash</b>
+</div>
+<div class="pay-opt" id="optNagad" onclick="selectPay('nagad')">
+<span class="tick">✓</span>
+<img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Nagad-Logo.png">
+<b style="color:#f6921e">নগদ</b>
+</div>
+</div>
+
 <div class="pay-amount">৳ <span id="payAmount">50</span> &nbsp; <span style="font-size:14px;color:#888" id="payItem">NORMAL PANEL</span></div>
-<div class="bkash-instruction">
-<h3>ট্রানজেকশন আইডি দিন</h3>
-<input id="trxId" placeholder="ট্রানজেকশন আইডি দিন" style="color:#000">
-<li>• <b>*247#</b> ডায়াল করে আপনার bKash মোবাইল মেনুতে যান অথবা bKash অ্যাপ খুলুন।</li>
+
+<!-- bKash Instruction -->
+<div class="instruction-box bkash-bg" id="bkashBox">
+<h3>ট্রানজেকশন আইডি দিন - bKash</h3>
+<input id="trxIdBkash" placeholder="bKash ট্রানজেকশন আইডি দিন">
+<li>• <b>*247#</b> ডায়াল করুন অথবা <b>bKash অ্যাপ</b> খুলুন।</li>
 <li>• <b>Send Money</b> - এ ক্লিক করুন।</li>
 <li>• এই নম্বরে টাকা পাঠান: <b>01705780185</b> <button class="copy-btn" onclick="copyNum()">📋 কপি</button></li>
-<li>• টাকার পরিমাণ: <b>৳ <span id="payAmount2">50</span></b></li>
-<li>• নিশ্চিত করে এখন আপনার bKash PIN লিখুন।</li>
-<li>• টাকা পাঠান এবং ট্রানজেকশন আইডি কপি করুন।</li>
-<li>• ট্রানজেকশন আইডি লিখে ভেরিফাই চাপুন।</li>
+<li>• টাকার পরিমাণ: <b>৳ <span class="payAmount2">50</span></b></li>
+<li>• আপনার bKash PIN দিয়ে কনফার্ম করুন।</li>
+<li>• ট্রানজেকশন আইডি কপি করে উপরে বসান।</li>
 </div>
-<button class="verify-btn" onclick="verifyPay()">ভেরিফাই করুন ✅</button>
+
+<!-- Nagad Instruction -->
+<div class="instruction-box nagad-bg" id="nagadBox" style="display:none">
+<h3>ট্রানজেকশন আইডি দিন - নগদ</h3>
+<input id="trxIdNagad" placeholder="নগদ ট্রানজেকশন আইডি দিন">
+<li>• <b>*167#</b> ডায়াল করুন অথবা <b>নগদ অ্যাপ</b> খুলুন।</li>
+<li>• <b>Send Money</b> - এ ক্লিক করুন।</li>
+<li>• এই নম্বরে টাকা পাঠান: <b>01705780185</b> <button class="copy-btn" onclick="copyNum()">📋 কপি</button></li>
+<li>• টাকার পরিমাণ: <b>৳ <span class="payAmount2">50</span></b></li>
+<li>• আপনার নগদ PIN দিয়ে কনফার্ম করুন।</li>
+<li>• ট্রানজেকশন আইডি কপি করে উপরে বসান।</li>
+</div>
+
+<button class="verify-btn bkash-bg" id="verifyBtn" onclick="verifyPay()">ভেরিফাই করুন ✅</button>
 <p style="text-align:center;font-size:12px;color:#888;margin-top:8px">ভুল TrxID দিলে অর্ডার ক্যান্সেল হবে</p>
 </div>
 </div></div>
 
-<div class="footer">© 2026 PANEL PRO BD<br>Owner: EFAT AKON | Moderator: FAHAT AKON<br>bKash: 01705780185</div>
+<div class="footer">© 2026 PANEL PRO BD<br>Owner: EFAT AKON | Moderator: FAHAT AKON<br>bKash / Nagad: 01705780185</div>
 
 <div class="support-text">💬 Support লাগবে?</div>
 <a href="https://wa.me/8801747297141?text=ভাই আমার সাপোর্ট লাগবে, PANEL PRO BD থেকে বলছি" target="_blank"><div class="support-float"><img src="https://cdn-icons-png.flaticon.com/512/2347/2347036.png"></div></a>
 
 <script>
 let user = localStorage.getItem('ppbd_user');
-let curItem='', curPrice=0;
+let curItem='', curPrice=0, curMethod='bKash';
 function updateNav(){ if(user){ document.getElementById('navBtn').innerHTML='<span style="font-weight:700">👤 '+user+' | <a href="javascript:logout()" style="color:#FFD700">Logout</a></span>'; } }
 updateNav();
 function openLogin(){ document.getElementById('loginPopup').style.display='flex'; }
 function closeLogin(){ document.getElementById('loginPopup').style.display='none'; }
 function doLogin(){ let n=document.getElementById('name').value; let p=document.getElementById('phone').value; if(!n||!p){alert('ভাই, নাম আর নাম্বার ২টাই দাও');return;} localStorage.setItem('ppbd_user',n); localStorage.setItem('ppbd_phone',p); user=n; closeLogin(); updateNav(); alert('স্বাগতম '+n+'!'); }
 function logout(){ localStorage.removeItem('ppbd_user'); location.reload(); }
-function openPay(item,price){ if(!user){ alert('আগে Login করো ভাই'); openLogin(); return; } curItem=item; curPrice=price; document.getElementById('payAmount').innerText=price; document.getElementById('payAmount2').innerText=price; document.getElementById('payItem').innerText=item; document.getElementById('payPopup').style.display='flex'; }
+function openPay(item,price){ if(!user){ alert('আগে Login করো ভাই'); openLogin(); return; } curItem=item; curPrice=price; document.getElementById('payAmount').innerText=price; document.querySelectorAll('.payAmount2').forEach(e=>e.innerText=price); document.getElementById('payItem').innerText=item; selectPay('bkash'); document.getElementById('payPopup').style.display='flex'; }
 function closePay(){ document.getElementById('payPopup').style.display='none'; }
+function selectPay(m){
+ curMethod = m=='bkash' ? 'bKash' : 'Nagad';
+ document.getElementById('optBkash').className='pay-opt selected-bkash';
+ document.getElementById('optNagad').className='pay-opt';
+ document.getElementById('bkashBox').style.display='block';
+ document.getElementById('nagadBox').style.display='none';
+ document.getElementById('verifyBtn').className='verify-btn bkash-bg';
+ if(m=='nagad'){
+  document.getElementById('optBkash').className='pay-opt';
+  document.getElementById('optNagad').className='pay-opt selected-nagad';
+  document.getElementById('bkashBox').style.display='none';
+  document.getElementById('nagadBox').style.display='block';
+  document.getElementById('verifyBtn').className='verify-btn nagad-bg';
+ }
+}
 function copyNum(){ navigator.clipboard.writeText('01705780185'); alert('নাম্বার কপি হয়ে গেছে: 01705780185'); }
-function verifyPay(){ let trx=document.getElementById('trxId').value.trim(); if(trx.length<8){ alert('ভাই, সঠিক TrxID দাও'); return; } let num="8801747297141"; let msg='আমি '+user+'\nআইটেম: '+curItem+'\nদাম: '+curPrice+'৳\nআমার নাম্বার: '+localStorage.getItem('ppbd_phone')+'\nbKash Send Money করছি এই নাম্বারে: 01705780185\nTrxID: '+trx+'\nপেমেন্ট করছি, প্যানেল দেন ভাই'; window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank'); closePay(); }
+function verifyPay(){ let trx = curMethod=='bKash' ? document.getElementById('trxIdBkash').value.trim() : document.getElementById('trxIdNagad').value.trim(); if(trx.length<8){ alert('ভাই, সঠিক TrxID দাও'); return; } let num="8801747297141"; let msg='আমি '+user+'\nআইটেম: '+curItem+'\nদাম: '+curPrice+'৳\nপেমেন্ট মেথড: '+curMethod+'\nআমার নাম্বার: '+localStorage.getItem('ppbd_phone')+'\nSend Money করছি এই নাম্বারে: 01705780185\nTrxID: '+trx+'\nপেমেন্ট করছি, প্যানেল দেন ভাই'; window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank'); closePay(); }
 </script>
 </body>
 </html>
