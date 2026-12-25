@@ -12,7 +12,7 @@ body{background:#050505;color:#fff}
 .nav{display:flex;justify-content:space-between;align-items:center;padding:14px 15px;background:#0d0d0d;border-bottom:1px solid #222;position:sticky;top:0;z-index:10}
 .logo{font-family:'Outfit';font-weight:900;font-size:20px}
 .logo span{color:#FFD700}
-.nav button{background:#FFD700;border:none;padding:8px 16px;border-radius:20px;font-weight:700;font-family:'Hind Siliguri'}
+.nav button{background:#FFD700;border:none;padding:8px 16px;border-radius:20px;font-weight:700}
 .hero{padding:35px 20px;text-align:center;background:radial-gradient(circle at top,#2a0000,#050505 70%)}
 .hero h1{font-family:'Outfit';font-size:52px;line-height:1;font-weight:900;background:linear-gradient(90deg,#FFD700,#ff5e00);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .hero p{color:#ccc;margin-top:10px}
@@ -23,6 +23,8 @@ body{background:#050505;color:#fff}
 .btn{display:block;text-align:center;background:#25D366;color:#fff;text-decoration:none;padding:13px;border-radius:13px;font-weight:700;margin-top:10px}
 .pro{border:2px solid #FFD700;box-shadow:0 0 25px rgba(255,215,0,.2)}
 .pro .btn{background:linear-gradient(90deg,#FFD700,#ff8a00);color:#000}
+.guild{border:2px solid #00ff88;box-shadow:0 0 25px rgba(0,255,136,.2);background:linear-gradient(145deg,#0a1a12,#0d0d0d)}
+.guild .btn{background:#00ff88;color:#000}
 .team{margin:15px;display:flex;gap:12px}
 .team div{flex:1;background:#111;border:1px solid #333;border-radius:18px;padding:15px;text-align:center}
 .team .owner{border:1px solid #FFD700}
@@ -33,100 +35,60 @@ body{background:#050505;color:#fff}
 .popup-box{background:#141414;width:100%;max-width:360px;padding:22px;border-radius:20px;border:1px solid #333;text-align:center}
 .popup-box input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #333;background:#0a0a0a;color:#fff;outline:none}
 .popup-box button{width:100%;padding:12px;background:#FFD700;border:none;border-radius:10px;font-weight:700;margin-top:8px}
-.close{float:right;cursor:pointer;color:#888}
 .footer{text-align:center;color:#555;padding:25px;font-size:13px}
 </style>
 </head>
 <body>
 
 <div class="top">🔥 PANEL PRO BD - 100% TRUSTED 🔥</div>
-
-<div class="nav">
-<div class="logo">PANEL <span>PRO BD</span></div>
-<div id="navBtn"><button onclick="openLogin()">Login / Account</button></div>
-</div>
+<div class="nav"><div class="logo">PANEL <span>PRO BD</span></div><div id="navBtn"><button onclick="openLogin()">Login / Account</button></div></div>
 
 <div class="hero">
 <p style="color:#FFD700;letter-spacing:3px;font-weight:700">★ PREMIUM PANEL SHOP ★</p>
 <h1>PANEL<br>PRO BD</h1>
-<p>বাংলাদেশের সবচেয়ে প্রিমিয়াম প্যানেল<br>প্রো প্লেয়ারদের মতো খেলো - পুরা আগুন</p>
+<p>বাংলাদেশের সবচেয়ে প্রিমিয়াম প্যানেল + গিল্ড বট<br>প্রো প্লেয়ারদের মতো খেলো - পুরা আগুন</p>
 </div>
 
 <div style="text-align:center;font-size:24px;font-weight:700;margin:20px 0 5px">আমাদের <span style="color:#FFD700">প্রিমিয়াম প্যানেল</span></div>
 
-<div class="card">
-<h3>🎯 NORMAL PANEL</h3><p>নতুনদের জন্য বেসিক প্যানেল</p>
-<div class="price">৫০৳ <small>• Basic</small></div>
-<p>✅ Smooth Aim &nbsp; ✅ Easy Control</p>
-<a class="btn" href="javascript:buy('NORMAL PANEL 50৳')">Buy Now - 50৳</a>
-</div>
+<div class="card"><h3>🎯 NORMAL PANEL</h3><p>নতুনদের জন্য বেসিক প্যানেল</p><div class="price">৫০৳ <small>• Basic</small></div><a class="btn" href="javascript:buy('NORMAL PANEL 50৳')">Buy Now - 50৳</a></div>
+<div class="card"><h3>💎 VIP PANEL</h3><p>মিডিয়াম প্লেয়ারদের জন্য</p><div class="price">১০০৳ <small>• Popular</small></div><a class="btn" href="javascript:buy('VIP PANEL 100৳')">Buy Now - 100৳</a></div>
+<div class="card pro"><h3>👑 PRO PANEL - BEST SELLER 🔥</h3><p>ফুল প্রো কাস্টম প্যানেল</p><div class="price">২০০৳ <small>• 43% OFF</small></div><a class="btn" href="javascript:buy('PRO PANEL 200৳')">🔥 PRO কিনুন - 200৳</a></div>
 
-<div class="card">
-<h3>💎 VIP PANEL</h3><p>মিডিয়াম প্লেয়ারদের জন্য</p>
-<div class="price">১০০৳ <small>• Popular</small></div>
-<p>✅ VIP Aim &nbsp; ✅ Headshot Boost</p>
-<a class="btn" href="javascript:buy('VIP PANEL 100৳')">Buy Now - 100৳</a>
-</div>
+<div style="text-align:center;font-size:24px;font-weight:700;margin:25px 0 5px">🤖 <span style="color:#00ff88">GUILD BOT প্যাকেজ</span></div>
+<p style="text-align:center;color:#888;font-size:14px">তোমার গিল্ডকে টপে নিয়ে যাও</p>
 
-<div class="card pro">
-<h3>👑 PRO PANEL - BEST SELLER 🔥</h3><p>ফুল প্রো কাস্টম প্যানেল</p>
-<div class="price">২০০৳ <small>• 43% OFF</small></div>
-<p>✅ Full Pro Panel &nbsp; ✅ One Tap Headshot<br>✅ Lifetime Support</p>
-<a class="btn" href="javascript:buy('PRO PANEL 200৳')">🔥 PRO কিনুন - 200৳</a>
+<div class="card guild">
+<h3>🤖 FREE FIRE GUILD BOT - 4 BOT COMBO</h3>
+<p>৪ টা বট তোমার গিল্ডে জয়েন করবে</p>
+<div style="background:#000;padding:12px;border-radius:12px;margin:10px 0;text-align:center">
+<b style="font-size:20px;color:#00ff88">প্রতিটা বট = 20,000 Glory 🔥</b><br>
+<span style="color:#aaa;font-size:14px">4 Bot × 20,000 = <b style="color:#fff">80,000 Total Glory</b></span><br>
+<span style="color:#FFD700;font-size:13px">✅ 7 দিনে গিল্ড লেভেল আপ গ্যারান্টি</span>
+</div>
+<p>✅ 4 টা Active Bot<br>✅ প্রতিদিন Glory দিবে<br>✅ Guild War এ সাহায্য করবে<br>✅ 30 দিন গিল্ডে থাকবে</p>
+<div class="price">১৫০৳ <small>• 4 Bot Combo</small></div>
+<a class="btn" href="javascript:buy('GUILD BOT 4 BOT - 150৳ - 80000 Glory')">🤖 Guild Bot কিনুন - 150৳</a>
 </div>
 
 <div style="text-align:center;font-size:22px;font-weight:700;margin:20px 0">আমাদের <span style="color:#FFD700">টিম</span></div>
 <div class="team">
-<div class="owner">
-<img src="https://via.placeholder.com/70">
-<span>👑 OWNER</span><b>EFAT AKON</b><small style="color:#aaa">PANEL PRO BD<br>🟢 Online</small>
-</div>
-<div>
-<img src="https://via.placeholder.com/70">
-<span>🛡️ MODERATOR</span><b>FAHAT AKON</b><small style="color:#aaa">PANEL PRO BD<br>🟢 Online</small>
-</div>
+<div class="owner"><img src="https://via.placeholder.com/70"><span>👑 OWNER</span><b>EFAT AKON</b><small style="color:#aaa">PANEL PRO BD<br>🟢 Online</small></div>
+<div><img src="https://via.placeholder.com/70"><span>🛡️ MODERATOR</span><b>FAHAT AKON</b><small style="color:#aaa">PANEL PRO BD<br>🟢 Online</small></div>
 </div>
 
-<div class="popup" id="loginPopup">
-<div class="popup-box">
-<span class="close" onclick="closeLogin()">✕</span>
-<h2 style="color:#FFD700">Login / Account</h2>
-<p style="color:#aaa;font-size:14px">অ্যাকাউন্ট বানাও, তারপর অর্ডার করো</p>
-<input id="name" placeholder="তোমার নাম লিখো">
-<input id="phone" placeholder="WhatsApp নাম্বার লিখো">
-<button onclick="doLogin()">Account খুলুন / Login</button>
-<p style="font-size:12px;color:#777;margin-top:10px">লগইন করলেই তুমি অর্ডার করতে পারবা</p>
-</div>
-</div>
-
+<div class="popup" id="loginPopup"><div class="popup-box"><span style="float:right;cursor:pointer" onclick="closeLogin()">✕</span><h2 style="color:#FFD700">Login / Account</h2><input id="name" placeholder="তোমার নাম লিখো"><input id="phone" placeholder="WhatsApp নাম্বার লিখো"><button onclick="doLogin()">Account খুলুন / Login</button></div></div>
 <div class="footer">© 2026 PANEL PRO BD<br>Owner: EFAT AKON | Moderator: FAHAT AKON</div>
 
 <script>
 let user = localStorage.getItem('ppbd_user');
-function updateNav(){
- if(user){
-  document.getElementById('navBtn').innerHTML = '<span style="font-weight:700">👤 '+user+' | <a href="javascript:logout()" style="color:#FFD700">Logout</a></span>';
- }
-}
+function updateNav(){ if(user){ document.getElementById('navBtn').innerHTML='<span style="font-weight:700">👤 '+user+' | <a href="javascript:logout()" style="color:#FFD700">Logout</a></span>'; } }
 updateNav();
 function openLogin(){ document.getElementById('loginPopup').style.display='flex'; }
 function closeLogin(){ document.getElementById('loginPopup').style.display='none'; }
-function doLogin(){
- let n=document.getElementById('name').value;
- let p=document.getElementById('phone').value;
- if(!n || !p){ alert('ভাই, নাম আর নাম্বার ২টাই দাও'); return; }
- localStorage.setItem('ppbd_user', n);
- localStorage.setItem('ppbd_phone', p);
- user=n; closeLogin(); updateNav();
- alert('স্বাগতম '+n+'! তোমার অ্যাকাউন্ট হয়ে গেছে ❤️');
-}
+function doLogin(){ let n=document.getElementById('name').value; let p=document.getElementById('phone').value; if(!n||!p){alert('ভাই, নাম আর নাম্বার ২টাই দাও');return;} localStorage.setItem('ppbd_user',n); localStorage.setItem('ppbd_phone',p); user=n; closeLogin(); updateNav(); alert('স্বাগতম '+n+'!'); }
 function logout(){ localStorage.removeItem('ppbd_user'); location.reload(); }
-function buy(pkg){
- if(!user){ alert('আগে Login করো ভাই'); openLogin(); return; }
- let num="8801XXXXXXXXX";
- window.open('https://wa.me/'+num+'?text='+encodeURIComponent('আমি '+user+' , '+pkg+' কিনতে চাই। আমার নাম্বার: '+localStorage.getItem('ppbd_phone')), '_blank');
-}
+function buy(pkg){ if(!user){ alert('আগে Login করো ভাই'); openLogin(); return; } let num="8801XXXXXXXXX"; window.open('https://wa.me/'+num+'?text='+encodeURIComponent('আমি '+user+' , '+pkg+' কিনতে চাই। আমার নাম্বার: '+localStorage.getItem('ppbd_phone')), '_blank'); }
 </script>
-
 </body>
 </html>
